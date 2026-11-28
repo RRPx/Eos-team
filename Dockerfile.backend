@@ -12,6 +12,7 @@ RUN pip install -r requirements.txt
 COPY backend/alembic.ini ./alembic.ini
 COPY backend/alembic ./alembic
 COPY backend/app ./app
+COPY backend/tests ./tests
 COPY seed/seed.json /workspace/seed/seed.json
 
 EXPOSE 8000

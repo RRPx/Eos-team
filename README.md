@@ -12,7 +12,7 @@ The application includes server-authorized meeting transitions, shared Issue foc
 - Available local ports: `3000` (frontend), `8000` (API), `5433` (application PostgreSQL), and `5434` (test PostgreSQL).
 - For local (non-Docker) development/testing: Python with a virtual environment, Node.js, and npm.
 
-Run all Docker commands from the repository root (for example, `["project_root_folder"]` on Windows).
+Run all Docker commands from the repository root (for example, `[E:\\somewhere\somewhere]` on Windows).
 
 ## 2. Start the application with Docker [How To Run and Test (Most Important)]
 
@@ -25,7 +25,7 @@ Frontend and Backend links are given below, please read sequentially
 To change the date and test rules report json file do this:
 ```bat
 cd /d ["project_root_folder"]
-scripts\test-date.bat 2026-11-18T15:00:00Z -> "change the date here" and paste it in terminal, a json file will be generated in the root
+scripts\test-date.bat 2026-11-18T15:00:00Z -> "change the date here (format must match)" and paste it in terminal, a json file will be generated in the root
 ```
 
 The current Compose configuration starts:
@@ -189,6 +189,57 @@ docker compose exec backend printenv APP_NOW
 ```
 
 Refresh the browser. Remember to restore the original `APP_NOW: "2026-11-11T15:00:00Z"` and recreate the backend afterward. Changing this environment variable does **not** automatically regenerate `rules_report.json` or reset existing database records. Live meeting timers use real UTC time.
+
+## Running Automated Tests
+
+The project includes automated backend tests covering business rules, API endpoints, authorization, CSRF protection, meeting behavior, and concurrency scenarios.
+
+Tests run against a **dedicated PostgreSQL test database** (`assessment_test`) to keep application data isolated.
+
+### Run Tests with Docker (Recommended)
+
+**1. Start the application and test database:**
+
+```bash
+docker compose up --build -d
+```
+
+**2. Apply database migrations to the test database:**
+
+```bash
+docker compose exec -e DATABASE_URL=postgresql+psycopg://assessment:assessment@db_test:5432/assessment_test backend alembic upgrade head
+```
+
+**3. Run the complete backend test suite:**
+
+```bash
+docker compose exec -e DATABASE_URL=postgresql+psycopg://assessment:assessment@db_test:5432/assessment_test -e TEST_DATABASE_URL=postgresql+psycopg://assessment:assessment@db_test:5432/assessment_test backend python -m pytest tests/ -q
+```
+
+All tests should pass when run against the properly initialized test database.
+
+### Test Database Configuration
+
+The test suite supports different database URLs depending on the environment:
+
+| Environment | Database Host | Port |
+|---|---|---|
+| Docker | `db_test` | `5432` |
+| Local development | `localhost` | `5434` |
+
+The `TEST_DATABASE_URL` environment variable allows the tests to use the correct PostgreSQL connection without changing their code.
+
+**Important:** Automated tests may create, update, or delete records in `assessment_test`. Never point `DATABASE_URL` or `TEST_DATABASE_URL` at the main application database.
+
+### Test Coverage
+
+- Scorecard and measurable business rules
+- Issues, To-Dos, Rocks, and milestones
+- Role-based and team-based authorization
+- CSRF protection and API validation
+- Meeting ratings and historical summaries
+- Concurrent API requests and duplicate prevention
+- Rules Report calculations and seeded data integrity
 
 ## 7. Project layout
 
