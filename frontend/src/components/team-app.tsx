@@ -351,14 +351,6 @@ export default function TeamApp({ initialTeamId }: { initialTeamId?: string }) {
             Level 10 Meeting
           </Link>
         </nav>
-
-        <div className="os-sidebar-bottom">
-          <div className="os-secure">
-            <ShieldCheck size={17} />
-            Role-aware workspace
-          </div>
-          <small>Assessment development environment</small>
-        </div>
       </aside>
 
       <div className="os-main">
