@@ -201,9 +201,9 @@ The seed loader preserves the provided IDs and inserts only missing rows; it is 
 - Some tests were generated and validated
 - Some frontend UI was created and optimized to facilitate the work
 - Shared state related bugs were fixed and tested with the help of chatGpt
-- Better command management
+- Better command management and documentation creation
 
-## 9. Known limitations and submission checks
+## 10. Known limitations and submission checks
 
 - Demo identity switching and default database credentials are for local assessment use only; never expose this Compose configuration directly to the internet.
 - SSE uses periodic invalidation/refetching rather than push-per-mutation or collaborative typing.
