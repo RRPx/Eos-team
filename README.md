@@ -162,6 +162,28 @@ A final exit code of `0` from `json.tool` confirms valid JSON. Preserve the resu
 
 **Do not rerun `CREATE DATABASE assessment_report` if it already exists.** Use a truly fresh, dedicated database when regenerating the clean-baseline report. The test database and report database must not be treated interchangeably.
 
+### One-command date testing (Windows CMD)
+
+Reviewers can generate a new Rules Report for **any valid UTC date** without changing the running application, editing Docker Compose, or manually creating a database:
+
+```bat
+cd /d E:\work\assessment
+scripts\test-date.bat 2026-11-18T15:00:00Z
+```
+
+When run from a fresh clone, use the actual repository path instead of `E:\work\assessment`. Docker Desktop must be running. The helper automatically starts the required services, creates a **temporary independent PostgreSQL database**, applies migrations, loads the original seed data, backfills historical snapshots, generates and validates the JSON, and drops only that temporary database.
+
+It writes `rules_report_datecheck_20261118_150000Z.json` in the repository root. The original `rules_report.json` is **not overwritten**, and the live app's database and `APP_NOW` are **not modified**. Generated date-check reports are ignored by Git.
+
+To **also test the frontend with a different application date**, edit `backend.environment.APP_NOW` in the root `docker-compose.yml`, then run:
+
+```bat
+docker compose up -d --force-recreate --no-deps backend
+docker compose exec backend printenv APP_NOW
+```
+
+Refresh the browser. Remember to restore the original `APP_NOW: "2026-11-11T15:00:00Z"` and recreate the backend afterward. Changing this environment variable does **not** automatically regenerate `rules_report.json` or reset existing database records. Live meeting timers use real UTC time.
+
 ## 7. Project layout
 
 ```text
@@ -176,6 +198,8 @@ A final exit code of `0` from `json.tool` confirms valid JSON. Preserve the resu
 │   ├── package.json
 │   └── package-lock.json
 ├── seed/seed.json             # Original seed IDs and source records
+├── scripts/test-date.bat      # One-command date/report testing (Windows)
+├── scripts/test-date.ps1      # Isolated database/report automation
 ├── docker-compose.yml
 ├── Dockerfile.backend
 ├── Dockerfile.frontend
@@ -194,3 +218,5 @@ The seed loader preserves the provided IDs and inserts only missing rows; it is 
 - SSE uses periodic invalidation/refetching rather than push-per-mutation or collaborative typing.
 - Test coverage of the original business-rule suite does not guarantee exhaustive coverage of newly added shared-focus and history endpoints.
 - Existing historical snapshots deliberately remain immutable; older manually ended meetings from before explicit action associations are not retroactively reconstructed.
+
+Before submission, verify: `docker compose ps`; frontend and API reachability; a two-browser meeting; completed historical summaries; backend tests; valid `rules_report.json`; seed-data IDs; and the presence of this README and the decision record. Do not commit `.env` secrets, virtual environments, `node_modules`, `.next`, or local database exports.
