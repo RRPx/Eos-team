@@ -196,27 +196,15 @@ The project includes automated backend tests covering business rules, API endpoi
 
 Tests run against a **dedicated PostgreSQL test database** (`assessment_test`) to keep application data isolated.
 
-### Run Tests with Docker (Recommended)
+## Automated backend tests (Rules and API)
 
-**1. Start the application and test database:**
+With Docker Desktop running, execute this **single command** from the repository root:
 
-```bash
-docker compose up --build -d
+```bat
+scripts\run-tests.bat
 ```
 
-**2. Apply database migrations to the test database:**
-
-```bash
-docker compose exec -e DATABASE_URL=postgresql+psycopg://assessment:assessment@db_test:5432/assessment_test backend alembic upgrade head
-```
-
-**3. Run the complete backend test suite:**
-
-```bash
-docker compose exec -e DATABASE_URL=postgresql+psycopg://assessment:assessment@db_test:5432/assessment_test -e TEST_DATABASE_URL=postgresql+psycopg://assessment:assessment@db_test:5432/assessment_test backend python -m pytest tests/ -q
-```
-
-All tests should pass when run against the properly initialized test database.
+The script starts the required Docker services, migrates the **dedicated** `assessment_test` database, loads the provided seed data, backfills historical meeting snapshots, then runs the complete pytest suite. It exits with a nonzero status if any step or test fails.
 
 ### Test Database Configuration
 
@@ -278,3 +266,4 @@ The seed loader preserves the provided IDs and inserts only missing rows; it is 
 - Tests such a integration test, playwright test were overlooked as the magnitude of the whole development consumed a significant amount of time, efforts should be of 10-14h
   but it is also important to test backend and frontend logic incrementally, solving issues and building gradually took some time so some tests were left for future scopes
   intentionally.
+- Historial meeting summary uses the APP_NOW date rather the current timestamp to match with the date restriction policy mentioned in the project brief which can be changed later
