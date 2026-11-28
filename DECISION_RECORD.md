@@ -71,4 +71,10 @@ The Compose setup is intended for local assessment review, **not internet-facing
 - Rules report: `python -m app.scripts.rules_report` with `DATABASE_URL` pointing to a freshly seeded database and `APP_NOW` specified.
 - Browser: `http://localhost:3000`; backend API documentation: `http://localhost:8000/docs`.
 
+## 11. Future Improvements
+Extend the existing Make it an Issue workflow to off-track Rocks and overdue To-Dos, using source-based uniqueness constraints to prevent duplicate open Issues. 
+Introduce optimistic concurrency control with version columns for Scorecard and Issue priority updates, rejecting stale writes with HTTP 409.
+Add a persistent audit-event table recording actor, entity, action, timestamp, and changes. 
+For 1,000-company scale, enforce tenant-scoped queries and indexes, use pagination, monitor query performance, and scale application instances horizontally.
+
 **Boundary:** This document records design decisions and observed checks; it is not a claim that external production deployment, load testing, or all possible edge cases have been verified.
