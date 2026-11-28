@@ -98,7 +98,7 @@ PostgreSQL (team data, meeting state, persisted snapshots)
 
 See [`DECISION_RECORD.md`](DECISION_RECORD.md) for engineering rationale, trade-offs, and limitations.
 
-## 6. Rules report
+## 5. Rules report
 
 The assessment requires `rules_report.json` **computed from an otherwise untouched, freshly seeded database**, using the configured assessment clock. Do **not** generate the submission report from a development database altered by manual testing.
 
@@ -129,7 +129,7 @@ A final exit code of `0` from `json.tool` confirms valid JSON. Preserve the resu
 
 **Do not rerun `CREATE DATABASE assessment_report` if it already exists.** Use a truly fresh, dedicated database when regenerating the clean-baseline report. The test database and report database must not be treated interchangeably.
 
-### One-command date testing (Windows CMD)
+## 6. One-command date testing (Windows CMD)
 
 You can generate a new Rules Report for **any valid UTC date** without changing the running application, editing Docker Compose, or manually creating a database:
 
@@ -151,7 +151,7 @@ docker compose exec backend printenv APP_NOW
 
 Refresh the browser. Remember to restore the original `APP_NOW: "2026-11-11T15:00:00Z"` and recreate the backend afterward. Changing this environment variable does **not** automatically regenerate `rules_report.json` or reset existing database records. Live meeting timers use real UTC time.
 
-## Automated backend tests (Rules and API)
+## 7. Automated backend tests (Rules and API)
 
 The project includes automated backend tests covering business rules, API endpoints, authorization, CSRF protection, meeting behavior, and concurrency scenarios.
 
@@ -175,7 +175,7 @@ The script starts the required Docker services, migrates the **dedicated** `asse
 - Concurrent API requests and duplicate prevention
 - Rules Report calculations and seeded data integrity
 
-## 7. Project layout
+## 8. Project layout
 
 ```text
 .
@@ -203,7 +203,7 @@ The script starts the required Docker services, migrates the **dedicated** `asse
 
 The seed loader preserves the provided IDs and inserts only missing rows; it is not a destructive reset. Database volumes persist across normal container restarts.
 
-## 8. Known limitations and submission checks
+## 9. Known limitations and submission checks
 
 - Demo identity switching and default database credentials are for local assessment use only; never expose this Compose configuration directly to the internet.
 - SSE uses periodic invalidation/refetching rather than push-per-mutation or collaborative typing.
