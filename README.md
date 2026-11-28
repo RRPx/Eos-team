@@ -98,45 +98,6 @@ PostgreSQL (team data, meeting state, persisted snapshots)
 
 See [`DECISION_RECORD.md`](DECISION_RECORD.md) for engineering rationale, trade-offs, and limitations.
 
-## 5. Backend tests (Windows CMD)
-
-The automated suite uses a **separate PostgreSQL test database**, not the development database. Start the database containers if necessary:
-
-```bat
-cd /d ["project_root_folder"]
-docker compose up -d db db_test
-```
-
-Then open a separate CMD session:
-
-```bat
-cd /d ["project_root_folder"]\backend
-.venv\Scripts\activate
-set "DATABASE_URL=postgresql+psycopg://assessment:assessment@localhost:5434/assessment_test"
-alembic upgrade head
-python -m pytest tests/ -q
-```
-
-If `.venv` is not present on a newly cloned checkout, create it and install the backend requirements first:
-
-```bat
-cd /d ["project_root_folder"]\backend
-py -m venv .venv
-.venv\Scripts\activate
-python -m pip install -r requirements.txt
-```
-
-`alembic upgrade head` applies the schema, **not the seed data**. Test fixtures and assertions may require the original seed baseline; do not run seed-reset or destructive verification commands against development data. The developer reported the existing backend suite passing after bringing the test database to the current Alembic revision. A passing suite is not a claim that every newer live/history edge case has a dedicated test.
-
-Frontend static checks (if dependencies are installed):
-
-```bat
-cd /d ["project_root_folder"]\frontend
-npm ci
-npx tsc --noEmit
-npx eslint src
-```
-
 ## 6. Rules report
 
 The assessment requires `rules_report.json` **computed from an otherwise untouched, freshly seeded database**, using the configured assessment clock. Do **not** generate the submission report from a development database altered by manual testing.
@@ -190,13 +151,11 @@ docker compose exec backend printenv APP_NOW
 
 Refresh the browser. Remember to restore the original `APP_NOW: "2026-11-11T15:00:00Z"` and recreate the backend afterward. Changing this environment variable does **not** automatically regenerate `rules_report.json` or reset existing database records. Live meeting timers use real UTC time.
 
-## Running Automated Tests
+## Automated backend tests (Rules and API)
 
 The project includes automated backend tests covering business rules, API endpoints, authorization, CSRF protection, meeting behavior, and concurrency scenarios.
 
 Tests run against a **dedicated PostgreSQL test database** (`assessment_test`) to keep application data isolated.
-
-## Automated backend tests (Rules and API)
 
 With Docker Desktop running, execute this **single command** from the repository root:
 
@@ -205,19 +164,6 @@ scripts\run-tests.bat
 ```
 
 The script starts the required Docker services, migrates the **dedicated** `assessment_test` database, loads the provided seed data, backfills historical meeting snapshots, then runs the complete pytest suite. It exits with a nonzero status if any step or test fails.
-
-### Test Database Configuration
-
-The test suite supports different database URLs depending on the environment:
-
-| Environment | Database Host | Port |
-|---|---|---|
-| Docker | `db_test` | `5432` |
-| Local development | `localhost` | `5434` |
-
-The `TEST_DATABASE_URL` environment variable allows the tests to use the correct PostgreSQL connection without changing their code.
-
-**Important:** Automated tests may create, update, or delete records in `assessment_test`. Never point `DATABASE_URL` or `TEST_DATABASE_URL` at the main application database.
 
 ### Test Coverage
 
