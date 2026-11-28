@@ -48,3 +48,4 @@ tmp/
 
 # Generated reviewer date-check reports
 rules_report_datecheck_*.json
+/fix_test_db_urls.py
