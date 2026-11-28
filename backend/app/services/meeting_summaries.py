@@ -72,25 +72,38 @@ def build_meeting_summary(
         for measurable in measurables
     }
 
-    # 3. Issues solved during the meeting.
-    issues_solved = db.scalars(
-        select(Issue.id)
-        .where(
-            Issue.team_id == meeting.team_id,
-            Issue.solved_at >= meeting.started_at,
-            Issue.solved_at <= meeting.ended_at,
-        )
-    ).all()
-
-    # 4. To-Dos created during the meeting.
-    todos_created = db.scalars(
-        select(Todo.id)
-        .where(
-            Todo.team_id == meeting.team_id,
-            Todo.created_at >= meeting.started_at,
-            Todo.created_at <= meeting.ended_at,
-        )
-    ).all()
+    # 3-4. Seeded meetings use the source's historical timestamps.
+    # Live meetings use exact foreign keys instead. In the assessment,
+    # APP_NOW is fixed, so timestamp ranges cannot determine which live
+    # meeting an action belongs to. Never recalculate persisted snapshots.
+    if meeting.id in {"mt1", "mt2"}:
+        issues_solved = db.scalars(
+            select(Issue.id).where(
+                Issue.team_id == meeting.team_id,
+                Issue.solved_at >= meeting.started_at,
+                Issue.solved_at <= meeting.ended_at,
+            )
+        ).all()
+        todos_created = db.scalars(
+            select(Todo.id).where(
+                Todo.team_id == meeting.team_id,
+                Todo.created_at >= meeting.started_at,
+                Todo.created_at <= meeting.ended_at,
+            )
+        ).all()
+    else:
+        issues_solved = db.scalars(
+            select(Issue.id).where(
+                Issue.team_id == meeting.team_id,
+                Issue.solved_in_meeting_id == meeting.id,
+            )
+        ).all()
+        todos_created = db.scalars(
+            select(Todo.id).where(
+                Todo.team_id == meeting.team_id,
+                Todo.created_in_meeting_id == meeting.id,
+            )
+        ).all()
 
     # 5. Meeting attendees.
     attendee_ids = db.scalars(

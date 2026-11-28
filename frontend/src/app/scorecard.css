@@ -1,0 +1,565 @@
+
+/* ==========================================================
+   SCORECARD — NAVIGATION
+   ========================================================== */
+
+.sc-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 22px 10px;
+  border-bottom: 0;
+}
+
+.sc-navigation-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.sc-navigation-title {
+  color: #283752;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.sc-navigation-subtitle {
+  color: #8a97ad;
+  font-size: 10px;
+}
+
+.sc-navigation-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.sc-nav-button,
+.sc-nav-latest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  border: 1px solid #e2e7f0;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #526078;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.sc-nav-button {
+  width: 36px;
+}
+
+.sc-nav-latest {
+  padding: 0 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sc-nav-button:hover:not(:disabled),
+.sc-nav-latest:hover:not(:disabled) {
+  background: #eef1ff;
+  border-color: #bfc9f8;
+  color: #4f61d2;
+}
+
+.sc-nav-button:focus-visible,
+.sc-nav-latest:focus-visible,
+.sc-page-dot:focus-visible {
+  outline: 2px solid #5368e5;
+  outline-offset: 3px;
+}
+
+.sc-nav-button:disabled,
+.sc-nav-latest:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.sc-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 0 15px 15px;
+}
+
+.sc-page-dot {
+  width: 7px;
+  height: 7px;
+  border: 0;
+  border-radius: 99px;
+  padding: 0;
+  background: #dce2ed;
+  cursor: pointer;
+  transition:
+    width 180ms ease,
+    background 180ms ease;
+}
+
+.sc-page-dot.active {
+  width: 24px;
+  background: #5267e1;
+}
+
+.sc-page-dot:disabled {
+  cursor: default;
+}
+
+/* ==========================================================
+   SCORECARD — TABLE
+   No horizontal scrollbar
+   ========================================================== */
+
+.sc-table-frame {
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+.sc-table {
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+  min-width: 0;
+}
+
+.sc-table .sc-name-column {
+  width: 34%;
+}
+
+.sc-table th,
+.sc-table td {
+  min-width: 0;
+  text-align: center;
+  padding: 15px 9px;
+  border-bottom: 1px solid #edf0f5;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.sc-table thead th {
+  background: #f8faff;
+  color: #8190a8;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sc-table thead th:first-child {
+  text-align: left;
+  padding-left: 22px;
+}
+
+.sc-table thead th.sc-recent-column {
+  background: #eef2ff;
+  color: #4356c3;
+}
+
+.sc-week-heading {
+  display: block;
+  white-space: nowrap;
+}
+
+.sc-current-label {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: #e0e6ff;
+  color: #5265d7;
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sc-row-heading {
+  text-align: left !important;
+  padding-left: 22px !important;
+  background: #ffffff;
+}
+
+.sc-row-heading strong,
+.sc-row-heading small,
+.sc-row-heading > span {
+  display: block;
+}
+
+.sc-row-heading strong {
+  color: #293752;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.45;
+}
+
+.sc-row-heading small {
+  margin-top: 5px;
+  color: #8d9aaf;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.sc-row-heading > span {
+  margin-top: 7px;
+  color: #6575ab;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.sc-table tbody tr:hover {
+  background: #fbfcff;
+}
+
+.sc-table tbody tr:hover .sc-row-heading {
+  background: #fbfcff;
+}
+
+/* ==========================================================
+   SCORE VALUES
+   ========================================================== */
+
+.sc-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 65px;
+  min-width: 0;
+}
+
+.sc-value {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: min(100%, 105px);
+  min-height: 36px;
+  padding: 5px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    border-color 140ms ease;
+}
+
+.sc-value svg {
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+.sc-value:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: currentColor;
+}
+
+.sc-value:disabled {
+  cursor: default;
+}
+
+.sc-on_track {
+  color: #16865c;
+  background: #e6f8ef;
+}
+
+.sc-off_track {
+  color: #d34b54;
+  background: #fff0f0;
+}
+
+.sc-pending {
+  color: #7e8ba0;
+  background: #edf0f5;
+}
+
+.sc-make-issue,
+.sc-issue-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 3px;
+  border: 0;
+  background: transparent;
+  color: #d25c64;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+}
+
+.sc-issue-link {
+  color: #5968d9;
+}
+
+.sc-make-issue:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.sc-cell-spacer {
+  color: #a6b0c1;
+  font-size: 10px;
+}
+
+/* ==========================================================
+   INLINE EDITOR
+   ========================================================== */
+
+.sc-editor {
+  width: min(100%, 112px);
+  padding: 5px;
+  border: 1px solid #7182ef;
+  border-radius: 9px;
+  background: white;
+  box-shadow: 0 4px 14px #5263de22;
+}
+
+.sc-editor input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  padding: 3px;
+  border: 0;
+  outline: 0;
+  color: #243250;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sc-editor-actions {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.sc-editor-actions button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 23px;
+  border: 0;
+  border-radius: 5px;
+  background: #eef0ff;
+  color: #5668db;
+  cursor: pointer;
+}
+
+.sc-editor-actions button:first-child {
+  color: #16865c;
+  background: #e0f6ea;
+}
+
+.sc-editor-actions button:disabled {
+  opacity: 0.45;
+  cursor: wait;
+}
+
+/* ==========================================================
+   FEEDBACK
+   ========================================================== */
+
+.sc-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 22px 0;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.sc-notice span {
+  flex: 1;
+}
+
+.sc-notice button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sc-notice-error {
+  background: #fff0f1;
+  color: #c33f4c;
+}
+
+.sc-notice-success {
+  background: #e9f8ef;
+  color: #16865c;
+}
+
+.sc-error-panel {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 40px 15px;
+  color: #bd4a55;
+}
+
+.sc-error-panel p {
+  margin: 0;
+  font-size: 12px;
+  text-align: center;
+}
+
+.sc-error-panel button {
+  padding: 9px 15px;
+  border: 1px solid #dedfe9;
+  border-radius: 7px;
+  background: white;
+  cursor: pointer;
+}
+
+/* ==========================================================
+   LEGEND
+   ========================================================== */
+
+.sc-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 16px 23px;
+  color: #8190a5;
+  font-size: 11px;
+}
+
+.sc-footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sc-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.sc-dot-green {
+  background: #34af7b;
+}
+
+.sc-dot-red {
+  background: #d96d74;
+}
+
+.sc-dot-gray {
+  background: #aeb8c7;
+}
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 760px) {
+  .sc-navigation {
+    padding: 12px 13px 9px;
+    gap: 9px;
+  }
+
+  .sc-nav-button {
+    width: 31px;
+    min-height: 32px;
+  }
+
+  .sc-nav-latest {
+    min-height: 32px;
+    padding: 0 8px;
+    font-size: 10px;
+  }
+
+  .sc-table .sc-name-column {
+    width: 37%;
+  }
+
+  .sc-table th,
+  .sc-table td {
+    padding: 12px 4px;
+  }
+
+  .sc-table thead th:first-child,
+  .sc-row-heading {
+    padding-left: 10px !important;
+  }
+
+  .sc-table thead th {
+    font-size: 10px;
+  }
+
+  .sc-row-heading strong {
+    font-size: 10px;
+  }
+
+  .sc-row-heading small,
+  .sc-row-heading > span {
+    font-size: 9px;
+  }
+
+  .sc-value {
+    min-height: 32px;
+    font-size: 11px;
+  }
+
+  .sc-value svg {
+    display: none;
+  }
+
+  .sc-make-issue,
+  .sc-issue-link {
+    font-size: 9px;
+  }
+
+  .sc-current-label {
+    font-size: 8px;
+    padding: 3px;
+  }
+
+  .sc-footer {
+    padding: 14px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 390px) {
+  .sc-navigation-title {
+    font-size: 11px;
+  }
+
+  .sc-navigation-subtitle {
+    font-size: 9px;
+  }
+
+  .sc-table .sc-name-column {
+    width: 40%;
+  }
+
+  .sc-cell {
+    gap: 5px;
+  }
+
+  .sc-make-issue,
+  .sc-issue-link {
+    font-size: 8px;
+  }
+}
