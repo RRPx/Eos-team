@@ -1,4 +1,5 @@
 
+import os
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from threading import Barrier
@@ -12,6 +13,7 @@ from sqlalchemy import (
     select,
 )
 from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.engine import make_url
 from sqlalchemy.orm import sessionmaker
 
 from app.db.session import get_db
@@ -20,8 +22,10 @@ from app.models import Issue, Score
 
 
 DATABASE_URL = (
-    "postgresql+psycopg://assessment:assessment"
-    "@localhost:5434/assessment_test"
+    os.environ.get(
+        "TEST_DATABASE_URL",
+        "postgresql+psycopg://assessment:assessment@localhost:5434/assessment_test",
+    )
 )
 
 TEAM_ID = "team_lead"
@@ -67,6 +71,14 @@ def environment():
     Only operates on assessment_test (port 5434).
     Cleans up temporary rows after each test.
     """
+
+    url = make_url(DATABASE_URL)
+    assert url.database == "assessment_test", "Refusing non-test database"
+    assert (url.host, url.port) in {
+        ("localhost", 5434),
+        ("127.0.0.1", 5434),
+        ("db_test", 5432),
+    }, "Refusing unexpected PostgreSQL host/port"
 
     engine = create_engine(
         DATABASE_URL,

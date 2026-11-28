@@ -1,4 +1,5 @@
 
+import os
 from datetime import datetime, timezone
 
 import pytest
@@ -13,8 +14,10 @@ from app.main import app
 
 
 TEST_DATABASE_URL = (
-    "postgresql+psycopg://assessment:assessment"
-    "@localhost:5434/assessment_test"
+    os.environ.get(
+        "TEST_DATABASE_URL",
+        "postgresql+psycopg://assessment:assessment@localhost:5434/assessment_test",
+    )
 )
 
 ROCKS_URL = "/api/teams/team_lead/rocks"
@@ -33,9 +36,12 @@ def client():
     """
     url = make_url(TEST_DATABASE_URL)
 
-    assert url.host == "localhost"
-    assert url.port == 5434
-    assert url.database == "assessment_test"
+    assert url.database == "assessment_test", "Refusing non-test database"
+    assert (url.host, url.port) in {
+        ("localhost", 5434),
+        ("127.0.0.1", 5434),
+        ("db_test", 5432),
+    }, "Refusing unexpected PostgreSQL host/port"
 
     engine = create_engine(
         TEST_DATABASE_URL,
