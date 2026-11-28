@@ -1,4 +1,4 @@
-# Team OS — Senior AI-First Software Engineer Assessment
+# Team OS — Assessment
 
 A team operating-system application with a 13-week Scorecard, Issues, To-Dos, quarterly Rocks and Milestones, and collaborative Level 10 meetings. Built with **Next.js 16**, **React/TypeScript**, **FastAPI**, and **PostgreSQL**.
 
