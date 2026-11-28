@@ -12,14 +12,20 @@ The application includes server-authorized meeting transitions, shared Issue foc
 - Available local ports: `3000` (frontend), `8000` (API), `5433` (application PostgreSQL), and `5434` (test PostgreSQL).
 - For local (non-Docker) development/testing: Python with a virtual environment, Node.js, and npm.
 
-Run all Docker commands from the repository root (for example, `E:\work\assessment` on Windows).
+Run all Docker commands from the repository root (for example, `["project_root_folder"]` on Windows).
 
-## 2. Start the application with Docker
+## 2. Start the application with Docker [How To Run and Test (Most Important)]
 
 ```bat
-cd /d E:\work\assessment
+cd /d ["project_root_folder"]
 docker compose up --build -d
-docker compose ps
+```
+Frontend and Backend links are given below, please read sequentially
+
+To change the date and test rules report json file do this:
+```bat
+cd /d ["project_root_folder"]
+scripts\test-date.bat 2026-11-18T15:00:00Z -> "change the date here" and paste it in terminal, a json file will be generated in the root
 ```
 
 The current Compose configuration starts:
@@ -97,14 +103,14 @@ See [`DECISION_RECORD.md`](DECISION_RECORD.md) for engineering rationale, trade-
 The automated suite uses a **separate PostgreSQL test database**, not the development database. Start the database containers if necessary:
 
 ```bat
-cd /d E:\work\assessment
+cd /d ["project_root_folder"]
 docker compose up -d db db_test
 ```
 
 Then open a separate CMD session:
 
 ```bat
-cd /d E:\work\assessment\backend
+cd /d ["project_root_folder"]\backend
 .venv\Scripts\activate
 set "DATABASE_URL=postgresql+psycopg://assessment:assessment@localhost:5434/assessment_test"
 alembic upgrade head
@@ -114,7 +120,7 @@ python -m pytest tests/ -q
 If `.venv` is not present on a newly cloned checkout, create it and install the backend requirements first:
 
 ```bat
-cd /d E:\work\assessment\backend
+cd /d ["project_root_folder"]\backend
 py -m venv .venv
 .venv\Scripts\activate
 python -m pip install -r requirements.txt
@@ -125,7 +131,7 @@ python -m pip install -r requirements.txt
 Frontend static checks (if dependencies are installed):
 
 ```bat
-cd /d E:\work\assessment\frontend
+cd /d ["project_root_folder"]\frontend
 npm ci
 npx tsc --noEmit
 npx eslint src
@@ -144,9 +150,9 @@ Default business clock and calendar:
 A dedicated report database can be initialized on the existing test PostgreSQL server. Example for an initial run (the `CREATE DATABASE` command is intended for a database that does not yet exist):
 
 ```bat
-cd /d E:\work\assessment
+cd /d ["project_root_folder"]
 docker compose exec -T db_test psql -U assessment -d postgres -c "CREATE DATABASE assessment_report;"
-cd /d E:\work\assessment\backend
+cd /d ["project_root_folder"]\backend
 .venv\Scripts\activate
 set "DATABASE_URL=postgresql+psycopg://assessment:assessment@localhost:5434/assessment_report"
 set "APP_NOW=2026-11-11T15:00:00Z"
@@ -164,14 +170,14 @@ A final exit code of `0` from `json.tool` confirms valid JSON. Preserve the resu
 
 ### One-command date testing (Windows CMD)
 
-Reviewers can generate a new Rules Report for **any valid UTC date** without changing the running application, editing Docker Compose, or manually creating a database:
+You can generate a new Rules Report for **any valid UTC date** without changing the running application, editing Docker Compose, or manually creating a database:
 
 ```bat
-cd /d E:\work\assessment
+cd /d ["project_root_folder"]
 scripts\test-date.bat 2026-11-18T15:00:00Z
 ```
 
-When run from a fresh clone, use the actual repository path instead of `E:\work\assessment`. Docker Desktop must be running. The helper automatically starts the required services, creates a **temporary independent PostgreSQL database**, applies migrations, loads the original seed data, backfills historical snapshots, generates and validates the JSON, and drops only that temporary database.
+When run from a fresh clone, use the actual repository path instead of `["project_root_folder"]`. Docker Desktop must be running. The helper automatically starts the required services, creates a **temporary independent PostgreSQL database**, applies migrations, loads the original seed data, backfills historical snapshots, generates and validates the JSON, and drops only that temporary database.
 
 It writes `rules_report_datecheck_20261118_150000Z.json` in the repository root. The original `rules_report.json` is **not overwritten**, and the live app's database and `APP_NOW` are **not modified**. Generated date-check reports are ignored by Git.
 
@@ -218,3 +224,6 @@ The seed loader preserves the provided IDs and inserts only missing rows; it is 
 - SSE uses periodic invalidation/refetching rather than push-per-mutation or collaborative typing.
 - Test coverage of the original business-rule suite does not guarantee exhaustive coverage of newly added shared-focus and history endpoints.
 - Existing historical snapshots deliberately remain immutable; older manually ended meetings from before explicit action associations are not retroactively reconstructed.
+- Tests such a integration test, playwright test were overlooked as the magnitude of the whole development consumed a significant amount of time, efforts should be of 10-14h
+  but it is also important to test backend and frontend logic incrementally, solving issues and building gradually took some time so some tests were left for future scopes
+  intentionally.
