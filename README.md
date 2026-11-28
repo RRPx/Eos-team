@@ -195,6 +195,13 @@ The script starts the required Docker services, migrates the **dedicated** `asse
 
 The seed loader preserves the provided IDs and inserts only missing rows; it is not a destructive reset. Database volumes persist across normal container restarts.
 
+## 9. Where AI was used
+
+- Backend synchronization building and decision making in meeting page
+- Some tests were generated and validated
+- Some frontend UI was created and optimized to facilitate the work
+- Shared state related bugs were fixed and tested with the help of chatGpt
+
 ## 9. Known limitations and submission checks
 
 - Demo identity switching and default database credentials are for local assessment use only; never expose this Compose configuration directly to the internet.
