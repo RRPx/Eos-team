@@ -98,9 +98,7 @@ PostgreSQL (team data, meeting state, persisted snapshots)
 
 See [`DECISION_RECORD.md`](DECISION_RECORD.md) for engineering rationale, trade-offs, and limitations.
 
-## 5. Rules report
-
-The assessment requires `rules_report.json` **computed from an otherwise untouched, freshly seeded database**, using the configured assessment clock. Do **not** generate the submission report from a development database altered by manual testing.
+## 5. Rules report (optional, See 6 for one line command)
 
 Default business clock and calendar:
 
@@ -135,19 +133,13 @@ You can generate a new Rules Report for **any valid UTC date** without changing 
 
 ```bat
 cd /d ["project_root_folder"]
-scripts\test-date.bat 2026-11-18T15:00:00Z
+scripts\test-date.bat 2026-11-11T15:00:00Z
 ```
+Date can be changed in here ⬆️
 
 When run from a fresh clone, use the actual repository path instead of `["project_root_folder"]`. Docker Desktop must be running. The helper automatically starts the required services, creates a **temporary independent PostgreSQL database**, applies migrations, loads the original seed data, backfills historical snapshots, generates and validates the JSON, and drops only that temporary database.
 
 It writes `rules_report_datecheck_20261118_150000Z.json` in the repository root. The original `rules_report.json` is **not overwritten**, and the live app's database and `APP_NOW` are **not modified**. Generated date-check reports are ignored by Git.
-
-To **also test the frontend with a different application date**, edit `backend.environment.APP_NOW` in the root `docker-compose.yml`, then run:
-
-```bat
-docker compose up -d --force-recreate --no-deps backend
-docker compose exec backend printenv APP_NOW
-```
 
 Refresh the browser. Remember to restore the original `APP_NOW: "2026-11-11T15:00:00Z"` and recreate the backend afterward. Changing this environment variable does **not** automatically regenerate `rules_report.json` or reset existing database records. Live meeting timers use real UTC time.
 
