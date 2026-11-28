@@ -218,5 +218,3 @@ The seed loader preserves the provided IDs and inserts only missing rows; it is 
 - SSE uses periodic invalidation/refetching rather than push-per-mutation or collaborative typing.
 - Test coverage of the original business-rule suite does not guarantee exhaustive coverage of newly added shared-focus and history endpoints.
 - Existing historical snapshots deliberately remain immutable; older manually ended meetings from before explicit action associations are not retroactively reconstructed.
-
-Before submission, verify: `docker compose ps`; frontend and API reachability; a two-browser meeting; completed historical summaries; backend tests; valid `rules_report.json`; seed-data IDs; and the presence of this README and the decision record. Do not commit `.env` secrets, virtual environments, `node_modules`, `.next`, or local database exports.
